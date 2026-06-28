@@ -357,9 +357,18 @@
     const inputs = document.querySelectorAll('input');
     inputs.forEach(input => {
         input.addEventListener('input', calculate);
+        
+        // タップ時に全選択する処理を追加
+        input.addEventListener('focus', function() {
+            this.select();
+            // iOS等のブラウザ向けに選択範囲を明示
+            try {
+                this.setSelectionRange(0, 9999);
+            } catch (e) {
+                // type="number" では setSelectionRange が非対応の場合があるためエラーを無視
+            }
+        });
     });
-    // 差枚数入力用のtextフィールドにもイベントを設定
-    document.getElementById('diff').addEventListener('input', calculate);
 
     function calculate() {
         const big = parseInt(document.getElementById('big').value) || 0;
